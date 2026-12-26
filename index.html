@@ -17,7 +17,11 @@
     };
   </script>
   <style>
-    .ambient-glow { background: radial-gradient(circle at 50% 20%, rgba(245,158,11,.22), rgba(26,26,26,0) 65%); }
+    .ambient-glow { background: radial-gradient(circle at 50% 20%, rgba(245,158,11,.22), rgba(26,26,26,0) 65%);
+    .netlify-badge, [data-testid="netlify-badge"], #netlify-badge,
+    a[href*="netlify.com"] {
+      display: none !important;
+    } }
     .amber-card-glow:hover { box-shadow: 0 0 0 1px rgba(245,158,11,.55), 0 18px 40px -15px rgba(245,158,11,.25); }
     .price-badge-shadow { box-shadow: 0 10px 30px -5px rgba(245,158,11,.45); }
   </style>
