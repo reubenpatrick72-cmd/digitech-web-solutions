@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIGI-TECH SOLUTIONS | AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="chat-container">
+    <header class="chat-header">
+      <div class="logo">DT</div>
+      <div class="brand">
+        <h2>DIGI-TECH SOLUTIONS</h2>
+        <span><i></i> Digital Assistant Online</span>
+      </div>
+    </header>
+
+    <section class="chat-messages" id="messages">
+      <div class="message bot-message">
+        Hi! 👋 I'm LEO, from DIGI-TECH SOLUTIONS.
+
+        I'm here to help you explore our services, get quotations and find the right digital solutions for your business.
+
+        How can I help you today?
+      </div>
+    </section>
+
+    <div class="quick-actions">
+      <button onclick="sendQuick('Website Design')">Website Design</button>
+      <button onclick="sendQuick('Logo and Branding')">Logo & Branding</button>
+      <button onclick="sendQuick('Social Media Marketing')">Social Media Ads</button>
+      <button onclick="sendQuick('Talk to a human')">Talk to Human</button>
+    </div>
+
+    <form id="chat-form">
+      <input
+        type="text"
+        id="message-input"
+        placeholder="Type your message..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">➤</button>
+    </form>
+
+    <footer>
+      Powered by DIGI-TECH SOLUTIONS
+      <a href="https://digitech-web-solutions.netlify.app" target="_blank">
+        Visit our website
+      </a>
+    </footer>
+  </main>
+
+  <script src="chat.js"></script>
+</body>
+</html>

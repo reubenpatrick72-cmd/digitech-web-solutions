@@ -1,0 +1,838 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="DIGI-TECH SOLUTIONS Administrator Dashboard">
+
+  <title>Admin Dashboard | DIGI-TECH SOLUTIONS</title>
+
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <div class="brand-logo">D<span>T</span></div>
+
+      <h1 id="loginTitle">DIGI-TECH <span>SOLUTIONS</span></h1>
+      <p class="login-subtitle">Administrator Portal</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter administrator username"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <p id="loginError" class="error-message" role="alert" aria-live="polite"></p>
+
+        <button type="submit" id="loginButton">Sign In</button>
+      </form>
+
+      <p class="login-footer">Secure Administrator Access</p>
+    </div>
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+  <div id="dashboardScreen" class="dashboard-layout" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">D<span>T</span></div>
+        <div>
+          <h2>DIGI-TECH</h2>
+          <small>SOLUTIONS</small>
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+      <nav class="sidebar-section" aria-label="Main navigation">
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <button
+          type="button"
+          class="nav-item active"
+          data-section="overview"
+          aria-current="page"
+        >
+          <span aria-hidden="true">▦</span>
+          Overview
+        </button>
+
+        <button type="button" class="nav-item" data-section="customers">
+          <span aria-hidden="true">♙</span>
+          Customers
+        </button>
+
+        <button type="button" class="nav-item" data-section="quotations">
+          <span aria-hidden="true">▤</span>
+          Quotations
+        </button>
+
+        <button type="button" class="nav-item" data-section="communications">
+          <span aria-hidden="true">☏</span>
+          Communications
+        </button>
+
+        <!-- WHATSAPP NAVIGATION -->
+        <button type="button" class="nav-item" data-section="whatsapp">
+          <span aria-hidden="true">◉</span>
+          WhatsApp
+          <span id="whatsappNavCount" class="nav-count">0</span>
+        </button>
+
+        <button type="button" class="nav-item" data-section="followups">
+          <span aria-hidden="true">◷</span>
+          Follow-ups
+          <span id="followupNavCount" class="nav-count">0</span>
+        </button>
+      </nav>
+
+      <!-- SIDEBAR FOOTER -->
+      <div class="sidebar-bottom">
+        <div class="admin-profile">
+          <div class="profile-avatar">A</div>
+          <div>
+            <strong>Administrator</strong>
+            <small>System Manager</small>
+          </div>
+        </div>
+
+        <button type="button" id="logoutButton" class="logout-button">
+          ↪ Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <p>Welcome to your business management portal.</p>
+        </div>
+
+        <div class="topbar-right">
+          <span class="online-indicator" aria-hidden="true"></span>
+          <span>System Online</span>
+        </div>
+      </header>
+
+      <!-- OVERVIEW SECTION -->
+      <section
+        id="overviewSection"
+        class="content-section"
+        aria-label="Dashboard overview"
+      >
+        <div class="welcome-banner">
+          <div>
+            <p>BUSINESS MANAGEMENT</p>
+            <h2>Welcome to DIGI-TECH SOLUTIONS</h2>
+            <span>Manage your customers and quotation requests in one place.</span>
+          </div>
+          <div class="welcome-symbol" aria-hidden="true">DT</div>
+        </div>
+
+        <!-- BUSINESS STATISTICS -->
+        <div class="statistics-grid" aria-label="Business statistics">
+          <article
+            class="stat-card clickable-stat"
+            data-stat-action="customers"
+            role="button"
+            tabindex="0"
+            aria-label="View all registered customers"
+          >
+            <div class="stat-icon" aria-hidden="true">♙</div>
+            <p>Total Customers</p>
+            <h2 id="totalCustomers" aria-live="polite">0</h2>
+            <small>Registered customers · View all →</small>
+          </article>
+
+          <article
+            class="stat-card clickable-stat"
+            data-stat-action="all"
+            role="button"
+            tabindex="0"
+            aria-label="View all quotation requests"
+          >
+            <div class="stat-icon" aria-hidden="true">▤</div>
+            <p>Total Quotations</p>
+            <h2 id="totalQuotations" aria-live="polite">0</h2>
+            <small>All quotation requests · View all →</small>
+          </article>
+
+          <article
+            class="stat-card clickable-stat"
+            data-stat-action="pending"
+            role="button"
+            tabindex="0"
+            aria-label="View pending quotation requests"
+          >
+            <div class="stat-icon" aria-hidden="true">◷</div>
+            <p>Pending Requests</p>
+            <h2 id="pendingQuotations" aria-live="polite">0</h2>
+            <small>Awaiting review · View requests →</small>
+          </article>
+
+          <article
+            class="stat-card clickable-stat"
+            data-stat-action="completed"
+            role="button"
+            tabindex="0"
+            aria-label="View completed quotation requests"
+          >
+            <div class="stat-icon" aria-hidden="true">✓</div>
+            <p>Completed</p>
+            <h2 id="completedQuotations" aria-live="polite">0</h2>
+            <small>Completed requests · View all →</small>
+          </article>
+        </div>
+
+        <!-- COMMUNICATION STATISTICS -->
+        <div class="section-heading">
+          <div>
+            <h2>Customer Engagement</h2>
+            <p>Monitor interactions and customer follow-ups.</p>
+          </div>
+        </div>
+
+        <div class="statistics-grid" aria-label="Communication statistics">
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">☏</div>
+            <p>Total Communications</p>
+            <h2 id="totalCommunications" aria-live="polite">0</h2>
+            <small>All recorded interactions</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">◉</div>
+            <p>WhatsApp Interactions</p>
+            <h2 id="whatsappCommunications" aria-live="polite">0</h2>
+            <small>WhatsApp contacts recorded</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">✓</div>
+            <p>Successful Contacts</p>
+            <h2 id="successfulCommunications" aria-live="polite">0</h2>
+            <small>Successfully contacted</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">◷</div>
+            <p>Follow-ups Needed</p>
+            <h2 id="followUpCommunications" aria-live="polite">0</h2>
+            <small>Require further attention</small>
+          </article>
+        </div>
+
+        <!-- FOLLOW-UP SUMMARY -->
+        <div class="section-heading">
+          <div>
+            <h2>Follow-up Overview</h2>
+            <p>Keep track of customers who need attention.</p>
+          </div>
+          <button type="button" class="text-button" data-section="followups">
+            Manage Follow-ups →
+          </button>
+        </div>
+
+        <div class="statistics-grid">
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">◷</div>
+            <p>Pending Follow-ups</p>
+            <h2 id="pendingFollowups" aria-live="polite">0</h2>
+            <small>Scheduled customer contacts</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">!</div>
+            <p>Overdue Follow-ups</p>
+            <h2 id="overdueFollowups" aria-live="polite">0</h2>
+            <small>Require immediate attention</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">✓</div>
+            <p>Completed Follow-ups</p>
+            <h2 id="completedFollowups" aria-live="polite">0</h2>
+            <small>Successfully handled</small>
+          </article>
+        </div>
+
+        <!-- RECENT QUOTATIONS -->
+        <div class="section-heading">
+          <div>
+            <h2>Recent Quotations</h2>
+            <p>Latest customer quotation requests</p>
+          </div>
+          <button type="button" class="text-button" data-section="quotations">
+            View All →
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Business</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="recentQuotations">
+              <tr>
+                <td colspan="5" class="empty-state">
+                  Loading quotation requests...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- QUOTATIONS SECTION -->
+      <section
+        id="quotationsSection"
+        class="content-section"
+        aria-label="Quotation management"
+        hidden
+      >
+        <div class="section-heading">
+          <div>
+            <h2>Quotation Management</h2>
+            <p>Review and manage customer requests.</p>
+          </div>
+
+          <div class="quotation-actions">
+            <button type="button" id="exportQuotationsButton" class="secondary-button">
+              ↓ Export Quotations
+            </button>
+            <button type="button" id="refreshButton" class="secondary-button">
+              ↻ Refresh
+            </button>
+          </div>
+        </div>
+
+        <div class="quotation-tools">
+          <input
+            type="search"
+            id="quotationSearch"
+            placeholder="Search customer, business, service or quotation..."
+            aria-label="Search quotations"
+          >
+
+          <select id="quotationStatusFilter" aria-label="Filter quotations by status">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="in_review">In Review</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Customer Name</th>
+                <th>Business Name</th>
+                <th>Phone Number</th>
+                <th>Service</th>
+                <th>Project Details</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allQuotations">
+              <tr>
+                <td colspan="9" class="empty-state">
+                  Loading quotation requests...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS SECTION -->
+      <section
+        id="customersSection"
+        class="content-section"
+        aria-label="Customer management"
+        hidden
+      >
+        <div class="section-heading">
+          <div>
+            <h2>Customer Management</h2>
+            <p>View and manage registered DIGI-TECH SOLUTIONS customers.</p>
+          </div>
+          <button type="button" id="refreshCustomersButton" class="secondary-button">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <div class="quotation-tools">
+          <input
+            type="search"
+            id="customerSearch"
+            placeholder="Search by customer name, business or customer ID..."
+            aria-label="Search customers"
+          >
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Customer Name</th>
+                <th>Business Name</th>
+                <th>Phone Number</th>
+                <th>Registration Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allCustomers">
+              <tr>
+                <td colspan="6" class="empty-state">
+                  Customer information will appear here.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- COMMUNICATIONS SECTION -->
+      <section
+        id="communicationsSection"
+        class="content-section"
+        aria-label="Customer communication management"
+        hidden
+      >
+        <div class="section-heading">
+          <div>
+            <h2>Communication Management</h2>
+            <p>Search, review and manage interactions with your customers.</p>
+          </div>
+          <button type="button" id="refreshCommunicationsButton" class="secondary-button">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <div class="communication-summary">
+          <div>
+            <span>Total Records</span>
+            <strong id="communicationRecordsCount">0</strong>
+          </div>
+          <div>
+            <span>WhatsApp</span>
+            <strong id="communicationWhatsappCount">0</strong>
+          </div>
+          <div>
+            <span>Successful</span>
+            <strong id="communicationSuccessfulCount">0</strong>
+          </div>
+          <div>
+            <span>Follow-up Needed</span>
+            <strong id="communicationFollowupCount">0</strong>
+          </div>
+        </div>
+
+        <div class="communication-tools">
+          <input
+            type="search"
+            id="communicationSearch"
+            placeholder="Search customer, business, phone or notes..."
+            aria-label="Search communication records"
+          >
+
+          <select id="communicationMethodFilter" aria-label="Filter by communication method">
+            <option value="all">All methods</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="call">Phone Call</option>
+            <option value="sms">SMS</option>
+            <option value="email">Email</option>
+          </select>
+
+          <select id="communicationOutcomeFilter" aria-label="Filter by communication outcome">
+            <option value="all">All outcomes</option>
+            <option value="successful">Successful</option>
+            <option value="no_response">No Response</option>
+            <option value="follow_up_needed">Follow-up Needed</option>
+            <option value="not_interested">Not Interested</option>
+          </select>
+
+          <button type="button" id="clearCommunicationFilters" class="secondary-button">
+            Clear Filters
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Business</th>
+                <th>Phone Number</th>
+                <th>Method</th>
+                <th>Outcome</th>
+                <th>Notes</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allCommunications">
+              <tr>
+                <td colspan="8" class="empty-state">
+                  Communication records will appear here.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="communicationMessage" class="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- WHATSAPP CONVERSATIONS SECTION -->
+      <section
+        id="whatsappSection"
+        class="content-section"
+        aria-label="WhatsApp conversation monitoring"
+        hidden
+      >
+        <div class="section-heading">
+          <div>
+            <h2>WhatsApp Conversations</h2>
+            <p>Monitor customer messages and automated bot replies.</p>
+          </div>
+
+          <button type="button" id="refreshWhatsAppButton" class="secondary-button">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <!-- WHATSAPP SUMMARY -->
+        <div class="communication-summary">
+          <div>
+            <span>Total Conversations</span>
+            <strong id="whatsappConversationCount">0</strong>
+          </div>
+
+          <div>
+            <span>Total Messages</span>
+            <strong id="whatsappMessageCount">0</strong>
+          </div>
+        </div>
+
+        <!-- WHATSAPP CHAT LAYOUT -->
+        <div class="whatsapp-layout">
+
+          <!-- CONVERSATION LIST -->
+          <div class="whatsapp-conversation-panel">
+            <div class="whatsapp-panel-header">
+              <h3>Customer Chats</h3>
+
+              <input
+                type="search"
+                id="whatsappSearch"
+                placeholder="Search phone number..."
+                aria-label="Search WhatsApp conversations"
+              >
+            </div>
+
+            <div
+              id="whatsappConversationList"
+              class="whatsapp-conversation-list"
+            >
+              <p class="empty-state">Loading conversations...</p>
+            </div>
+          </div>
+
+          <!-- CHAT HISTORY -->
+          <div class="whatsapp-chat-panel">
+            <div class="whatsapp-chat-header">
+              <div>
+                <h3 id="whatsappChatCustomer">Select a conversation</h3>
+                <p id="whatsappChatSubtitle">Customer message history</p>
+              </div>
+            </div>
+
+            <div
+              id="whatsappChatMessages"
+              class="whatsapp-chat-messages"
+              aria-live="polite"
+            >
+              <p class="empty-state">
+                Select a customer conversation to view messages.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <p
+          id="whatsappAdminMessage"
+          class="form-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </section>
+
+      <!-- FOLLOW-UPS SECTION -->
+      <section
+        id="followupsSection"
+        class="content-section"
+        aria-label="Customer follow-up management"
+        hidden
+      >
+        <div class="section-heading">
+          <div>
+            <h2>Customer Follow-ups</h2>
+            <p>Schedule, monitor and manage customer follow-up activities.</p>
+          </div>
+          <button type="button" id="refreshFollowupsButton" class="secondary-button">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <!-- FOLLOW-UP STATISTICS -->
+        <div class="statistics-grid">
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">◷</div>
+            <p>Pending</p>
+            <h2 id="followupsPendingCount">0</h2>
+            <small>Awaiting action</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">!</div>
+            <p>Overdue</p>
+            <h2 id="followupsOverdueCount">0</h2>
+            <small>Past scheduled date</small>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-icon" aria-hidden="true">✓</div>
+            <p>Completed</p>
+            <h2 id="followupsCompletedCount">0</h2>
+            <small>Already handled</small>
+          </article>
+        </div>
+
+        <!-- SCHEDULE FOLLOW-UP FORM -->
+        <div class="section-heading">
+          <div>
+            <h2>Schedule New Follow-up</h2>
+            <p>Create a reminder to contact a customer.</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="scheduleFollowupForm">
+            <div class="form-group">
+              <label for="customerFollowupCustomer">Select Customer</label>
+              <select id="customerFollowupCustomer" name="customer_id" required>
+                <option value="">Select a customer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="followupDate">Follow-up Date</label>
+              <input type="date" id="followupDate" name="follow_up_date" required>
+              <small>
+                Select the date. The follow-up will be scheduled for 9:00 AM local time.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="followupNotes">Follow-up Notes</label>
+              <textarea
+                id="followupNotes"
+                name="notes"
+                rows="4"
+                maxlength="2000"
+                placeholder="What should you discuss with this customer?"
+              ></textarea>
+            </div>
+
+            <button type="submit" id="scheduleFollowupButton" class="primary-button">
+              + Schedule Follow-up
+            </button>
+
+            <p id="followupFormMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- EDIT FOLLOW-UP PANEL -->
+        <div id="editFollowupPanel" class="form-card" hidden>
+          <div class="section-heading">
+            <div>
+              <h2>Edit Follow-up</h2>
+              <p>Update the customer, scheduled date or follow-up notes.</p>
+            </div>
+          </div>
+
+          <form id="editFollowupForm" novalidate>
+            <input type="hidden" id="editFollowupId">
+
+            <div class="form-group">
+              <label for="editFollowupCustomer">Select Customer</label>
+              <select id="editFollowupCustomer" name="customer_id" required>
+                <option value="">Select a customer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editFollowupDate">Follow-up Date</label>
+              <input type="date" id="editFollowupDate" name="follow_up_date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="editFollowupNotes">Follow-up Notes</label>
+              <textarea
+                id="editFollowupNotes"
+                name="notes"
+                rows="4"
+                maxlength="2000"
+                placeholder="Update the follow-up notes..."
+              ></textarea>
+            </div>
+
+            <div class="quotation-actions">
+              <button type="submit" id="saveFollowupChangesButton" class="primary-button">
+                Save Changes
+              </button>
+              <button type="button" id="cancelFollowupEditButton" class="secondary-button">
+                Cancel
+              </button>
+            </div>
+
+            <p id="editFollowupMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <!-- FOLLOW-UP FILTERS -->
+        <div class="section-heading">
+          <div>
+            <h2>Follow-up Records</h2>
+            <p>Review upcoming, overdue and completed follow-ups.</p>
+          </div>
+        </div>
+
+        <div class="quotation-tools">
+          <input
+            type="search"
+            id="followupSearch"
+            placeholder="Search customer, business or notes..."
+            aria-label="Search follow-ups"
+          >
+
+          <select id="followupStatusFilter" aria-label="Filter follow-ups">
+            <option value="all">All follow-ups</option>
+            <option value="pending">Pending</option>
+            <option value="overdue">Overdue</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <!-- FOLLOW-UP TABLE -->
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Business</th>
+                <th>Phone Number</th>
+                <th>Scheduled Date</th>
+                <th>Notes</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="allFollowups">
+              <tr>
+                <td colspan="7" class="empty-state">
+                  Follow-up records will appear here.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="dashboard-footer">
+        © 2026 DIGI-TECH SOLUTIONS.
+        Turning ideas into powerful digital experiences.
+      </footer>
+    </main>
+
+    <!-- DETAILS MODAL -->
+    <div
+      id="quotationModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Details</h2>
+          <button
+            type="button"
+            id="closeQuotationModal"
+            class="close-modal"
+            aria-label="Close details"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div id="quotationDetails">
+          <!-- Dynamic content appears here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN JAVASCRIPT -->
+  <script src="/admin/admin.js"></script>
+
+</body>
+</html>
